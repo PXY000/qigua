@@ -1,207 +1,254 @@
-# 起卦 · Qigua
+# Qigua (起卦)
 
-[![Latest Release](https://img.shields.io/github/v/release/PXY000/qigua?display_name=tag&sort=semver)](https://github.com/PXY000/qigua/releases/latest)
-[![iOS](https://img.shields.io/badge/iOS-18%2B-111111?logo=apple)](https://github.com/PXY000/qigua)
-[![Swift](https://img.shields.io/badge/Swift-5%20%2F%20SwiftUI-F05138?logo=swift&logoColor=white)](https://github.com/PXY000/qigua)
+**[English](README.md) | [简体中文](README.zh-CN.md)**
 
-一款先在本机完成确定性排盘与判断、再让大模型只负责把结论写成白话的 iOS 原生应用。
-核心计算不依赖网络，生辰与姓名也不会进入模型事实包。
+[![Latest release](https://img.shields.io/github/v/release/PXY000/qigua?display_name=tag&sort=semver)](https://github.com/PXY000/qigua/releases/latest)
+[![iOS 18+](https://img.shields.io/badge/iOS-18%2B-111111?logo=apple)](https://github.com/PXY000/qigua)
+[![Swift 5 / SwiftUI](https://img.shields.io/badge/Swift-5%20%2F%20SwiftUI-F05138?logo=swift&logoColor=white)](https://github.com/PXY000/qigua)
+[![Platform: iPhone](https://img.shields.io/badge/Platform-iPhone-555555)](https://github.com/PXY000/qigua)
 
-## 界面预览
+## Overview
 
-| 起卦 | 三法合断 | 紫微命盘 | 卦例档案 |
+Qigua is a native SwiftUI application for exploring traditional Chinese divination, hexagram casting, and Ziwei chart analysis on iPhone. Calendar conversion, hexagram generation, and chart construction are performed locally by deterministic Swift packages. An optional large language model only rewrites the computed factual packet into more accessible prose.
+
+The app supports current-time casting, manual coin casting, layered readings from Xiaoliuren, Meihua, and Najia, question-aware chart analysis, local records, and configurable OpenAI-compatible providers. It is intended for cultural exploration and structured reflection. Results are not presented as objective predictions and do not replace medical, legal, financial, or other professional advice.
+
+## Features
+
+- **Two casting methods**: generate a reading from the time of casting or complete six manual tosses with three coins.
+- **Layered interpretation**: Xiaoliuren describes direction and pace, Meihua describes process and change, and Najia organizes conditions and timing signals. Each method retains its own evidence; the three results are not averaged together.
+- **Question-aware Ziwei analysis**: map a question category to a Ziwei palace and present it alongside the natal palace, decadal period, annual layer, and natal or annual transformations.
+- **Deterministic local core**: calendar, Xiaoliuren, Meihua, Najia, coin casting, and Ziwei calculations live in three independent Swift packages that can be tested without the UI.
+- **Optional AI narrative layer**: use one of several OpenAI-compatible provider presets, streamed responses, and an offline fallback that remains available without a configured model.
+- **Local records**: retain readings and questions on the device, mark them as verified or unverified, and review record statistics.
+- **Explicit privacy boundary**: birth data is encrypted on-device, API keys are stored in Keychain, and the model receives a minimized factual packet.
+
+## Screenshots
+
+Select an image to open the full-resolution version.
+
+| Cast | Reading | Ziwei chart | Records |
 | :---: | :---: | :---: | :---: |
-| ![起卦](docs/screenshots/overview-cast.png) | ![解读](docs/screenshots/overview-reading.png) | ![命盘](docs/screenshots/overview-chart.png) | ![记录](docs/screenshots/overview-records.png) |
+| [![Casting screen](docs/screenshots/overview-cast.png)](docs/screenshots/overview-cast.png) | [![Reading screen](docs/screenshots/overview-reading.png)](docs/screenshots/overview-reading.png) | [![Ziwei chart screen](docs/screenshots/overview-chart.png)](docs/screenshots/overview-chart.png) | [![Reading records screen](docs/screenshots/overview-records.png)](docs/screenshots/overview-records.png) |
 
-![核心交互演示](docs/screenshots/demo.gif)
+<img src="docs/screenshots/demo.gif" alt="Core interaction demo" width="420">
 
-## 核心能力
+## Architecture
 
-- **两种起卦方式**：按当前时刻起课，或用三枚铜钱手动摇出六爻。
-- **三法合断**：小六壬定势、梅花看变化、纳甲看条件；结果按“势 / 变 / 细”分层展示，不把不同层级简单平均。
-- **命卦相参**：把所问之事落到紫微十二宫，再结合大限、流年与生年/流年四化，将“这件事”放回长期时间轴。
-- **本地算法核心**：历法、小六壬、梅花、纳甲与紫微排盘由独立 Swift Package 实现，并有对照基准和单元测试。
-- **可自带模型的解读层**：支持 OpenAI 兼容接口与流式输出；网络不可用或未配置模型时仍可使用离线白话模板。
-- **本地记录与隐私**：卦例只存本机；生辰加密保存；事实包不含出生年月日时与姓名；API Key 只写入 Keychain。
-
-## 工程架构
+Qigua follows a “compute first, explain second” design. Every fact that determines the hexagram, conclusion, chart, or timing is produced on-device before any narrative layer is invoked.
 
 ```text
 SwiftUI App
-  └─ App/Sources          页面、交互、离线解读与可选 AI 解读
-      ├─ LifaCore         农历、节气、四柱干支
-      ├─ QiguaCore        小六壬、梅花、纳甲、三钱摇卦
-      └─ ZiweiCore        紫微本命盘、大限与流年
+├── Interface, navigation, local records, settings
+├── LifaCore      lunar calendar, solar terms, Four Pillars
+├── QiguaCore     Xiaoliuren, Meihua, Najia, coin casting, fusion rules
+└── ZiweiCore     natal chart, stars, decadal and annual layers
+          │
+          ▼
+Computed factual packet
+          │
+          ├── Offline narrative template
+          └── Optional OpenAI-compatible provider
 ```
 
-`App/project.yml` 是 Xcode 工程描述文件；三个 Swift Package 与 UI 解耦，可分别运行
-`verify.sh` 和单元测试。开发期 JS 原型与 golden 数据只用于交叉核验，不进入 App。
+`LifaCore` provides a 1900–2100 lunar calendar table, sexagenary Four Pillars, and solar terms calculated from astronomical methods. `QiguaCore` implements Xiaoliuren, Meihua, and Jing Fang Najia, then organizes their outputs into direction, change, and detail layers. `ZiweiCore` handles natal charts, major and auxiliary stars, decadal periods, and annual layers.
 
-## 三种体验方式
+Question-aware analysis maps each question category to a palace, then combines the casting hour's element, the relevant Ziwei palace, and transformation placements into facts that can be inspected individually. The timing layer converts a hexagram's timing branch to day, month, and year anchors before comparing them with the Ziwei decadal and annual layers. This layer performs conversion and presentation; it does not introduce a separate judgment.
 
-1. **Mac 模拟器包**：从 [Latest Release](https://github.com/PXY000/qigua/releases/latest)
-   下载 `qigua-iOS-Simulator.app.zip`，解压后拖入已启动的 iOS Simulator。
-2. **未签名 IPA**：下载 `qigua-unsigned.ipa`，用 AltStore、Sideloadly 等自签工具安装。
-   它不能直接安装到未越狱设备，且需要绑定你自己的 Apple ID。
-3. **Xcode 源码编译**：打开 `App/Qigua.xcodeproj`，在 Signing & Capabilities 中选择自己的
-   Team，并修改为唯一 Bundle Identifier 后运行到模拟器或真机。
+AI interpretation is optional. The model cannot change the hexagram, conclusion, or timing signals; it can only turn the factual packet into readable prose. The offline template remains available at all times.
 
-## 隐私边界
+## Requirements
 
-模型只接收本机已经算好的事实包：所问类别、卦象结构、判语、应期与命盘结论。
-出生年月日时、姓名、卦例历史和 API Key 均不会随请求发送。AI 无权改判语、改应期或另起一卦，
-只负责把确定性结果组织成更易读的白话。
+- macOS and Xcode with the iOS 18 SDK.
+- XcodeGen 2.x; the project generation flow is validated with XcodeGen 2.46.0.
+- An iPhone or iOS Simulator running iOS 18 or later.
+- A valid Apple Developer signing configuration for device builds.
+- Python 3 only when using the local mock provider.
 
----
+## Getting Started
 
-## 工程目录
+### Install from GitHub Releases
 
-iOS 原生 App（SwiftUI）。核心原则：**先算后写** ——
-所有排盘与判卦在本地用确定性算法完成，大模型只负责把已经定好的结论写成白话。
+Release v1.0.0 provides a simulator bundle and an unsigned IPA:
 
-## 目录
+- [Download the simulator bundle](https://github.com/PXY000/qigua/releases/download/v1.0.0/qigua-iOS-Simulator.app.zip)
+- [Download the unsigned IPA](https://github.com/PXY000/qigua/releases/download/v1.0.0/qigua-unsigned.ipa)
 
+### Run in an iOS Simulator
+
+Start an iOS 18 or later simulator from Xcode or Simulator, then unzip and install `起卦.app`:
+
+```bash
+unzip qigua-iOS-Simulator.app.zip
+xcrun simctl install booted '起卦.app'
+xcrun simctl launch booted com.ashy.qigua
 ```
+
+This bundle is intended for iOS Simulator and cannot be installed directly on a physical iPhone.
+
+### Install the unsigned IPA
+
+The `qigua-unsigned.ipa` asset must be re-signed with the user's own Apple ID using AltStore, Sideloadly, or another self-signing tool before installation. Signing duration and device eligibility depend on the Apple ID and signing tool in use.
+
+### Build from source
+
+```bash
+cd App
+xcodegen generate
+open Qigua.xcodeproj
+```
+
+In Xcode, select the `Qigua` target, choose a Team under **Signing & Capabilities**, and set a unique Bundle Identifier. Then run on an installed simulator or a connected iPhone.
+
+To verify an unsigned simulator build from the command line:
+
+```bash
+cd App
+xcodegen generate
+xcodebuild -project Qigua.xcodeproj -scheme Qigua \
+  -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath /tmp/qigua-dd CODE_SIGNING_ALLOWED=NO build
+```
+
+`App/project.yml` is the source definition for the Xcode project. Run `xcodegen generate` after adding source directories or changing build settings.
+
+## Configuration
+
+### AI interpretation
+
+Configure the provider, Base URL, model, and API key under **Settings > Reading Source**. Provider presets include OpenAI, DeepSeek, Alibaba Cloud Model Studio (DashScope), Kimi, Zhipu GLM, SiliconFlow, and a Custom option for any OpenAI-compatible endpoint.
+
+Requests use the OpenAI-compatible `/chat/completions` path; the app appends it when the Base URL does not already include it. SSE streaming is used when supported, with a whole-response fallback.
+
+- Base URL and model are stored in `UserDefaults`.
+- Each provider has a separate Keychain entry; API keys are never stored in `UserDefaults`.
+- Generated readings are cached locally by the SHA-256 fingerprint of their factual packet, with a maximum of 60 entries.
+- The local offline narrative remains available when no model is configured, the device is offline, or a request fails.
+
+### Privacy note
+
+The factual packet contains the user's question and the locally computed hexagram, conclusion, timing signals, and chart findings. It excludes birth date and time, name, birth profile, record history, and API key. The question itself is sent to the configured model service, so names, contact details, and unnecessary identifiers should not be included in a question.
+
+## Testing and Validation
+
+Each Swift package includes unit tests and a full comparison suite. Reference fixtures are used only to validate behavior and are not bundled with the app.
+
+```bash
+cd Packages/LifaCore
+swift test --disable-sandbox
+./verify.sh
+
+cd ../QiguaCore
+swift test --disable-sandbox
+./verify.sh
+
+cd ../ZiweiCore
+swift test --disable-sandbox
+./verify.sh
+```
+
+The test and comparison suites include:
+
+- `LifaCore`: 14 unit tests; daily and sub-daily calendar comparisons covering 1,424,401 fields with no differences.
+- `QiguaCore`: 25 unit tests; Xiaoliuren, Meihua, and Najia comparisons covering 1,702,320 fields with no differences.
+- `ZiweiCore`: 11 unit tests; natal and annual comparisons covering 8,640,000 natal fields and 207,360 annual fields, with no differences.
+
+The App's Xcode scheme includes both unit and UI tests. List available simulators, then run against a chosen simulator UDID:
+
+```bash
+cd App
+xcodegen generate
+xcrun simctl list devices available
+xcodebuild -project Qigua.xcodeproj -scheme Qigua \
+  -destination 'platform=iOS Simulator,id=<SIMULATOR-UDID>' \
+  -derivedDataPath /tmp/qigua-docs-dd test
+```
+
+Coverage includes the calendar and rule engines, factual-packet redaction, question-aware chart analysis, timing conversion, AI caching and provider-key isolation, settings navigation, Ziwei chart display, and the manual coin-casting flow.
+
+## Privacy and Security
+
+Chart construction and interpretation run locally, and core features do not require a network connection. Birth profiles are encrypted with AES-GCM in `UserDefaults`, while the encryption key is stored in Keychain. Records and generated-reading caches also remain on the device.
+
+AI requests contain a factual packet that has already been computed locally. Birth date and time, name, birth profile, record history, and API key are not included in the request. The model is instructed only to rewrite prose around those facts and may not alter the hexagram, conclusion, or timing signals.
+
+API keys are stored in separate Keychain entries for each provider using the `AfterFirstUnlockThisDeviceOnly` accessibility level. Base URL and model name are stored in `UserDefaults`.
+
+Qigua presents interpretive material within a traditional cultural framework. It does not provide objective predictions or medical, psychological, legal, financial, or safety advice. Consult a qualified professional for decisions with significant consequences.
+
+## Project Structure
+
+```text
 qigua/
-├── App/                    iOS App（SwiftUI，XcodeGen 描述工程）
-│   ├── project.yml
-│   ├── Sources/                  界面 · 状态 · 白话解读
-│   ├── Tests/                    单元测试（事实包不含生辰、命盘文案）
-│   ├── UITests/                  界面回归（命盘页 · 摇卦 · 设置导航）
-│   └── Resources/
+├── App/
+│   ├── project.yml                 XcodeGen project definition
+│   ├── Sources/                    SwiftUI views, state, records, AI client
+│   ├── Tests/                      App unit tests
+│   ├── UITests/                    UI regression tests
+│   └── Resources/                  Assets and app icon
 ├── Packages/
-│   ├── LifaCore/           历法核心（农历 · 四柱干支 · 二十四节气）
-│   │   ├── Sources/LifaCore/         历法算法
-│   │   ├── Sources/LifaVerify/       全量对照命令行
-│   │   ├── Tests/LifaCoreTests/      单元测试
-│   │   └── verify.sh                 一键复跑对照
-│   ├── QiguaCore/          起卦三法（小六壬 · 梅花 · 纳甲 · 合断）
-│   │   ├── Sources/QiguaCore/        三法引擎、合断规则、三钱摇卦
-│   │   ├── Sources/QiguaVerify/      全量对照命令行
-│   │   ├── Tests/QiguaCoreTests/     25 项规则独立测试
-│   │   └── verify.sh                 一键复跑对照
-│   └── ZiweiCore/          紫微斗数排盘核心（Swift Package，与界面解耦）
-│       ├── Sources/ZiweiCore/        算法与固定表格
-│       ├── Sources/ZiweiVerify/      全量对照命令行
-│       ├── Tests/ZiweiCoreTests/     单元测试
-│       └── verify.sh                 一键复跑对照
+│   ├── LifaCore/                   Calendar and Four Pillars
+│   ├── QiguaCore/                  Divination engines and fusion rules
+│   └── ZiweiCore/                  Ziwei chart calculations
+├── docs/screenshots/               README images and demo
 └── tools/
-    ├── dev/                开发期小工具（本机假模型服务，查验请求链路）
-    └── reference/          开发期参照实现（仅用于生成对照基准，不进 App）
-        ├── gen-golden.js           紫微：枚举全网格，用 iztro 生成基准数据
-        ├── gen-lifa.js             历法：用 lunar-javascript 生成基准数据
-        ├── gen-qigua.js            起卦：用 JS 原型引擎生成基准数据
-        └── golden/                 基准数据（生成物）
+    ├── dev/                        Local mock model service
+    └── reference/                  Reference generators and fixtures
 ```
 
-## 当前进度
+## Development
 
-| 层 | 内容 | 状态 |
-|---|---|---|
-| 历算 | 农历历表、四柱干支、二十四节气 | **Swift 已移植，1,424,401 项字段比对 0 差异** |
-| 小六壬 | 三宫起课 | **Swift 已移植** |
-| 梅花 | 时间起卦、体用、互卦变卦 | **Swift 已移植** |
-| 纳甲 | 京房八宫装卦、六亲世应六神旬空 | **Swift 已移植** |
-| 合断 | 势 / 变 / 细 分层裁决（27 条表） | **Swift 已移植，起卦三法合计 1,825,920 项比对 0 差异** |
-| 摇卦 | 三枚铜钱六爻（6/7/8/9 四象、多爻动、用九用六） | **Swift 已移植，与蓍草十八变同分布** |
-| 紫微·第一层 | 命身宫、五行局、十四主星、四化 | **Swift 已移植，86,400 组对照 0 差异** |
-| 紫微·第二层 | 十二宫排布、身宫、空宫借对宫、大限、十六颗辅煞星 | **Swift 已移植，864 万项字段比对 0 差异** |
-| 紫微·第三层 | 流年命宫、大限起讫、流年四化 | **Swift 已移植，34,560 组（10 干 × 12 月 × 3 日 × 12 时辰 × 2 性别 × 4 目标年）0 差异** |
-| 命卦相参 | 所问之事定宫位 + 时宫五行与五行局生克 + 生年/流年四化落宫 | **已接入解读，逐条列出推导可核对** |
-| 应期锚 | 卦的应期支（空→填实、动→变爻、静→逢冲）对到近应日 / 中应月 / 远应年，再落到大限与流年 | **已接入解读，远近三层取同一地支** |
-| 界面 | iOS App | **已跑通：起课（时刻 / 手摇）→ 三法合断 → 命盘相参 → 卦例全流程** |
-| 命盘页 | 本命盘、大限流年高亮、宫位详情、命盘提要 | **已跑通，可改名/改生辰** |
-| 模型 | 用户自带 API Key（OpenAI 兼容）只把结论写成白话 | **已接入：流式输出 · 解读本机按事实包指纹缓存 · Key 按服务商分槽入钥匙串 · 故障分类提示，含离线兜底** |
-| 自检 | App 单元测试 + 界面回归 | **单元 18 项 + 界面 9 项：事实包不含生辰 · 命盘相参 · 应期锚取支与三层 · 故障文案 · 缓存指纹 · Key 分槽 · 摇卦 · 导航** |
+The Xcode project is generated by XcodeGen from `App/project.yml`. The three Swift packages are independent of the UI and can be tested or compared separately.
 
-## 验证纪律
+### Local mock provider
 
-每一层都必须有**独立于实现的第二套算法或权威表格**来对照，不接受"跑通就算"：
-
-- 历算：与天文推算（VSOP87 太阳黄经）和公开节气时刻对照
-- 小六壬：闭式公式 ↔ 掌诀逐位推数，两套独立实现互校
-- 纳甲：对照《京房八宫卦序》与传统纳甲表
-- 紫微：与 iztro 全量网格对照
-
-## 换年规则（易错点）
-
-- **紫微斗数**：年干支按农历年（正月初一换年）
-- **八字**：年柱按立春换年，月柱按交节换月
-
-两套体系的年柱在春节与立春之间会不一致，这是正常的，不要"修正"。
-
-## 待办
-
-1. 紫微补齐：流月、杂曜、星曜亮度
-2. 生辰 → 命局喜用神（扶抑法为主、调候为辅，规则可切换）
-3. 模型：端侧模型
-4. 起卦页：手动摇卦的爻象动画、卦例回看与命盘的联动
-
-## 命卦相参与模型边界
-
-起课页只回答「这件事此刻怎么样」，命盘页回答「你在哪一段做这件事」。两边合起来，
-同一件事在别人身上是机会、在你身上可能是消耗，这个区别才是本应用相对通用大模型的价值。
-
-参的三条规则（都能在解读里逐条核对）：
-
-1. **定位**：所问之事对到命盘哪一宫（财→财帛、事业→官禄、感情→夫妻、健康→疾厄、
-   学业→父母、出行→迁移、寻物→田宅、综合→命宫），再看这一宫是不是当前大限宫、流年命宫。
-2. **五行**：起课时宫的五行与五行局论生克，判断这件事是借力还是耗力。
-3. **四化**：生年四化落在当前大限宫的星决定这十年的底色，流年四化落在事宫或命宫的星决定今年的力度。
-
-与卦相参时**两处同向才说重话**，只一处不顺就指出不顺在哪、怎么避，不做吉凶的算术平均。
-
-**应期锚**把「什么时候」也钉到这条时间轴上。取应期支只有一条规则，按次序判定，不叠加：
-用神逢旬空取填实之支、发动取所化之支、安静取冲用神之支。定出这一支之后，远近同取一支 ——
-近应日取该日支、中应月取该支当令的节气月建、远应年取该支的农历年（正月初一换年，与命盘同口径）。
-最后把应期那年对到大限与流年：还在不在同一段大限、那年的流年命宫是否落在所问之事的宫位、
-流年四化有没有入这一宫。这一层只做**换算与对照**，不新下吉凶 —— 吉凶仍由三法合断给。
-
-发给大模型的是本机算好的**事实包**：所问之事、卦象结构、判语、应期锚、命盘结论（五行局、命宫、
-大限、流年、四化），外加一组**命卦相参**——落位（事宫是不是大限宫或流年命宫）、五行（时宫与五行局
-的生克）、四化（哪颗星落在哪一宫），最后是这三条合成的口径。**不含出生年月日时、不含姓名**，
-模型只被允许改写文字，不得改判语、改应期、另起一卦；「合起来」那句是最终结论，只能展开不能改。
-模型被要求**把卦和命盘揉在一段里写**，不许前半段只说卦、后半段只说命盘。
-同一个时刻永远得到同一个结果，换模型换说法也改不了这一点。
-
-## 核对方式
-
-三个包各自独立，都能用一条命令复跑全量对照：
+The mock provider exercises the complete “casting → factual packet → model response → reading” path without an external network request:
 
 ```bash
-cd Packages/LifaCore  && ./verify.sh
-cd Packages/QiguaCore && ./verify.sh
-cd Packages/ZiweiCore && ./verify.sh
+python3 tools/dev/mock_llm.py
+xcrun simctl launch booted com.ashy.qigua \
+  -seedbirth -seedai -autocast -autogenerate
 ```
 
-对照只能证明「移植没错」，证明不了「规则本身对」——
-规则的正确性由各包的单元测试用独立方法重算（见各包 README）。
+The mock service listens on `127.0.0.1:8765` and writes incoming requests to `/tmp/mock-request.json`. Set `-aimodel` to `no-such-model` or `-aikey` to `bad-key` to reproduce model-name and invalid-key errors.
 
-App 自己的回归用一条命令跑完（18 项单元 + 9 项界面）：
+### Debug launch arguments
 
-```bash
-cd App && xcodebuild -project Qigua.xcodeproj -scheme Qigua \
-  -destination 'platform=iOS Simulator,id=<设备 id>' -derivedDataPath /tmp/qigua-dd test
-```
+The following arguments are available in Debug builds for screenshots, UI tests, and request-path inspection:
 
-界面调试参数（只在 Debug 生效）：`-tab N` 直接开某页、`-settings <页>` 进设置子页、
-`-seedbirth` / `-clearbirth` 造或清生辰、`-autocast` 自动起一课、`-autotoss` 摇满六爻、
-`-seedai` 把解读来源指到本机假模型、`-aimodel <名>` / `-aikey <串>` 覆盖模型名与 Key（复现「模型名不对」「Key 无效」）、
-`-autogenerate` 起课后自动生成解读、
-`-scrollto <锚点>` 落定后滚到指定段落（`reading.ziwei` / `reading.ai`）。
+| Argument | Effect |
+| --- | --- |
+| `-tab N` | Open a specific bottom tab |
+| `-settings interpretation\|rules\|knowledge\|about` | Open a specific settings page |
+| `-mode coins` | Start in manual coin-casting mode |
+| `-toss N` | Pre-populate N completed coin tosses |
+| `-autotoss` | Complete all six tosses and generate a result |
+| `-date "YYYY-MM-DD HH:mm"` | Fix the casting timestamp |
+| `-seedbirth` / `-clearbirth` | Seed or clear a sample birth profile |
+| `-autocast` | Cast immediately from the current app time |
+| `-autogenerate` | Request an AI reading after casting |
+| `-seedai` | Point the AI provider at the local mock service |
+| `-aimodel <name>` / `-aikey <key>` | Override the mock model name or key |
+| `-detailtab N` | Open a specific supporting-analysis tab |
+| `-scrollto reading.ziwei\|reading.ai\|reading.timing` | Scroll to a specific section after settling |
 
-解读按**事实包指纹**缓存在本机：同一课重看直接读回，不再花第二次 token；
-补了生辰、换了起课规则或换了问法，事实包变了，才重新生成。API Key 只进钥匙串、
-按服务商分开存，切服务商不会把上一家的 Key 带过去。
+## Release and Installation Notes
 
-配合 `python3 tools/dev/mock_llm.py` 可以在不联网、不花钱的情况下核对整条
-「起卦 → 事实包 → 模型 → 五段解读」链路，收到的请求体会落到 `/tmp/mock-request.json`，
-可以直接翻看里面到底发了什么。假模型还能按 Key / 模型名复现 401（Key 无效）、
-404（模型名不对）、429（余额不足）三类故障，用来核对 App 的错误文案。
+GitHub Release `v1.0.0` contains two assets:
 
-## 两条硬规矩（都是对照测试逼出来的）
+| Asset | SHA-256 | Purpose |
+| --- | --- | --- |
+| `qigua-iOS-Simulator.app.zip` | `d82c4fdcfa2d2ef32586b5707e9f939d72358166c3c9fc46a087fd06dfbab1eb` | Install in iOS Simulator |
+| `qigua-unsigned.ipa` | `9394f1f4e93ee0a43d4a63b9bd4e72d113e10b00bd008bae2da3ad16ec11f878` | Self-sign for installation on iPhone |
 
-- **子时换日只换日柱，不换农历日期。** 农历五月初五 23:30 出生，生日仍是五月初五，
-  日柱按次日算。一起换或一起不换都是错的。
-- **排盘用标准时间，不用民用时间。** 中国 1986–1991 年有夏令时，
-  直接用手表时间会让那几年夏天出生的人差一个时辰。
+The simulator bundle does not require developer signing. The unsigned IPA cannot be installed directly on a non-jailbroken device. No App Store release is published.
+
+## Contributing
+
+Contributions should remain focused and verifiable. Explain the user-visible effect and any impact on deterministic behavior or privacy guarantees, and include unit tests, comparison fixtures, or UI regression coverage where applicable.
+
+Before opening a pull request, run the affected Swift Package tests and `verify.sh`; run the relevant Xcode tests for App changes. The repository provides no formal issue or pull-request templates or contributor agreement, so use the standard GitHub issue and pull-request workflow. For substantial feature or algorithm-definition changes, discuss the approach in an issue first.
+
+## License
+
+The source code in this repository is publicly visible for demonstration and evaluation. No open-source license is declared or granted. Use, modification, or redistribution beyond that evaluation purpose requires written permission from the repository author, [@PXY000](https://github.com/PXY000).
