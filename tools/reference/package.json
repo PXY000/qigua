@@ -1,0 +1,18 @@
+{
+  "name": "reference",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "iztro": "^2.6.1",
+    "lunar-javascript": "^1.7.7",
+    "solarlunar": "^3.1.0"
+  }
+}

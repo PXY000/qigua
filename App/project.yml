@@ -1,0 +1,103 @@
+name: Qigua
+
+options:
+  bundleIdPrefix: com.ashy
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+packages:
+  LifaCore:
+    path: ../Packages/LifaCore
+  QiguaCore:
+    path: ../Packages/QiguaCore
+  ZiweiCore:
+    path: ../Packages/ZiweiCore
+
+targets:
+  Qigua:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources/AppIcon.icon
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: 起卦
+        CFBundleDevelopmentRegion: zh-Hans
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIUserInterfaceStyle: Automatic
+        ITSAppUsesNonExemptEncryption: false
+        # 允许自建/局域网里的模型服务（Ollama、LM Studio 这类 http 地址）
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ashy.qigua
+        PRODUCT_NAME: 起卦
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIUserInterfaceStyle: Automatic
+    dependencies:
+      - package: LifaCore
+      - package: QiguaCore
+      - package: ZiweiCore
+
+  QiguaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Qigua
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ashy.qigua.uitests
+        TEST_TARGET_NAME: Qigua
+        GENERATE_INFOPLIST_FILE: YES
+
+  QiguaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Qigua
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ashy.qigua.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/起卦.app/起卦"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Qigua:
+    build:
+      targets:
+        Qigua: all
+        QiguaUITests: [test]
+        QiguaTests: [test]
+    test:
+      config: Debug
+      targets:
+        - QiguaTests
+        - QiguaUITests
+    run:
+      config: Debug

@@ -1,0 +1,711 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1ED1007802027920B90EB757 /* PalaceRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96DB997B8D93DC3D626E3D88 /* PalaceRing.swift */; };
+		22290A36FFA9FA65D1C49CDC /* YaoLine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E56AB82AE78F3E4B4A0ECC3F /* YaoLine.swift */; };
+		2C1469816173FA01CF60EE6C /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C29C043DB67CEE971A26F9E /* AppState.swift */; };
+		32FCB883F7E2004D6ADC0A8A /* RecordsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D6486A58B02B15BE5910EA9 /* RecordsView.swift */; };
+		35BA81970FABCA81FF5AA109 /* TimingAnchor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3893FF002523261AA42F013 /* TimingAnchor.swift */; };
+		3BA28E870F3ADA675BF4D8EF /* QiguaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4D355B1E39C12B9703957DB5 /* QiguaCore */; };
+		49C180A3A0AAEB4DA917C31D /* ChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 852FBC0A0D36A22E875EAABF /* ChartView.swift */; };
+		4BCCF95FA97E0152EB63ED61 /* AIModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 474F6530069EFCAC0B6E60F2 /* AIModel.swift */; };
+		524FF42C5DF8B922A2FA49FE /* QiguaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 657B3F15BC2BDD4FBBB55E08 /* QiguaTests.swift */; };
+		5949096260AEF7C0191C926C /* SettingsNavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E503851E293B8B3023E326A5 /* SettingsNavigationTests.swift */; };
+		5D5EBB605D091F3720DA060F /* ReadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AB337ACF09D11407EC0D3BA /* ReadingView.swift */; };
+		5EED22033DF6ECE7E50E3040 /* ChartTabTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FCD5DE6F9CF1666691C526E /* ChartTabTests.swift */; };
+		67603B7F27182A647D082EB0 /* BirthProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B1D98005C88D6EC6E7E250 /* BirthProfile.swift */; };
+		731D31ED0CF15F04AEC5E1C8 /* CoinsCastTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3555B89C3E746099FA1C68F5 /* CoinsCastTests.swift */; };
+		7CC62C2B75002571249C8804 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF50DF8D9ED0EE8D457B901F /* Theme.swift */; };
+		7DA418965E67377B55A60B09 /* AIReadingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97F9E91FA6BEA480DF86842B /* AIReadingStore.swift */; };
+		88B947058F6C72FF03C080B4 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48BC7D3F8DD23D560C8C30E1 /* RootView.swift */; };
+		91DD1DDB7D6BBE2118F7870D /* FactPack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 349F77E7BD14C556B0DFF928 /* FactPack.swift */; };
+		97AF48895108FDBF7F4FAEB5 /* LifaCore in Frameworks */ = {isa = PBXBuildFile; productRef = DC09F486820EFD58E0A19198 /* LifaCore */; };
+		9F7AAAC9FB50B68AE2A65659 /* Narrative.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBC0D00149B0EFCAEE540178 /* Narrative.swift */; };
+		9F7F54CF3584BA4F2AF329E4 /* Interpreter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF16E1209158D8BC6C10C18 /* Interpreter.swift */; };
+		A6180EC76AD6E80B1A732D3F /* QiguaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CE671F749AF2BF1516D1A6E /* QiguaApp.swift */; };
+		B1A00FFBC590D6215B6FCF43 /* ZiweiInsight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2752E7A1EE958AD8346301AF /* ZiweiInsight.swift */; };
+		B4386F572906BB648162145C /* AIKeySettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 127453B31DCC078183A9E6B9 /* AIKeySettingsTests.swift */; };
+		B795DE1685A23D8E1950EFA1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CF1FC8BBD9F793420BCF381 /* SettingsView.swift */; };
+		E2E566B7A7C80B813215947B /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = F0FF8F1FCED2E1A0EB306665 /* AppIcon.icon */; };
+		EC2156D607C7476DD66EBE59 /* CoinBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 339E207F9F54235F8D2F0D86 /* CoinBoard.swift */; };
+		EC719121C9214C9EB8CB6641 /* ZiweiCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6A8F1B3773BC674E38E1EC7F /* ZiweiCore */; };
+		FACAA9A8A81C54F4F074CCCE /* CastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA4BCF63F20C24772D211EDE /* CastView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		09EB68A207B7AA06D4FF87D0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C2B4BCC84FAEB79EDC98F8C0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DCFDF694DDE86FF549909865;
+			remoteInfo = Qigua;
+		};
+		5C803E4D5FF232890226C903 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C2B4BCC84FAEB79EDC98F8C0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DCFDF694DDE86FF549909865;
+			remoteInfo = Qigua;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		127453B31DCC078183A9E6B9 /* AIKeySettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIKeySettingsTests.swift; sourceTree = "<group>"; };
+		12ED5AD716659271EFACF9AC /* LifaCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LifaCore; path = ../Packages/LifaCore; sourceTree = SOURCE_ROOT; };
+		1AB337ACF09D11407EC0D3BA /* ReadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingView.swift; sourceTree = "<group>"; };
+		1CE671F749AF2BF1516D1A6E /* QiguaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QiguaApp.swift; sourceTree = "<group>"; };
+		2752E7A1EE958AD8346301AF /* ZiweiInsight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZiweiInsight.swift; sourceTree = "<group>"; };
+		284BFCE4DC48DF35615D0E5C /* Qigua.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Qigua.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		339E207F9F54235F8D2F0D86 /* CoinBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinBoard.swift; sourceTree = "<group>"; };
+		33B1D98005C88D6EC6E7E250 /* BirthProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthProfile.swift; sourceTree = "<group>"; };
+		349F77E7BD14C556B0DFF928 /* FactPack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FactPack.swift; sourceTree = "<group>"; };
+		3555B89C3E746099FA1C68F5 /* CoinsCastTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinsCastTests.swift; sourceTree = "<group>"; };
+		474F6530069EFCAC0B6E60F2 /* AIModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIModel.swift; sourceTree = "<group>"; };
+		48BC7D3F8DD23D560C8C30E1 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		633A20FDDBEC55E34E03C83A /* QiguaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = QiguaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		657B3F15BC2BDD4FBBB55E08 /* QiguaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QiguaTests.swift; sourceTree = "<group>"; };
+		6C29C043DB67CEE971A26F9E /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		6CF1FC8BBD9F793420BCF381 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		6FCD5DE6F9CF1666691C526E /* ChartTabTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartTabTests.swift; sourceTree = "<group>"; };
+		7D6486A58B02B15BE5910EA9 /* RecordsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordsView.swift; sourceTree = "<group>"; };
+		7F8A38B94FE0E66222C3800D /* QiguaUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = QiguaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		852FBC0A0D36A22E875EAABF /* ChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartView.swift; sourceTree = "<group>"; };
+		8981F73488148D4627DF6104 /* QiguaCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = QiguaCore; path = ../Packages/QiguaCore; sourceTree = SOURCE_ROOT; };
+		8BF16E1209158D8BC6C10C18 /* Interpreter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Interpreter.swift; sourceTree = "<group>"; };
+		96DB997B8D93DC3D626E3D88 /* PalaceRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PalaceRing.swift; sourceTree = "<group>"; };
+		97F9E91FA6BEA480DF86842B /* AIReadingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIReadingStore.swift; sourceTree = "<group>"; };
+		B3893FF002523261AA42F013 /* TimingAnchor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimingAnchor.swift; sourceTree = "<group>"; };
+		CF50DF8D9ED0EE8D457B901F /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		DA4BCF63F20C24772D211EDE /* CastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CastView.swift; sourceTree = "<group>"; };
+		DE457C3F0D1780757ED3EF9F /* ZiweiCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ZiweiCore; path = ../Packages/ZiweiCore; sourceTree = SOURCE_ROOT; };
+		E503851E293B8B3023E326A5 /* SettingsNavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsNavigationTests.swift; sourceTree = "<group>"; };
+		E56AB82AE78F3E4B4A0ECC3F /* YaoLine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YaoLine.swift; sourceTree = "<group>"; };
+		F0FF8F1FCED2E1A0EB306665 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		FBC0D00149B0EFCAEE540178 /* Narrative.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Narrative.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A359116776FDDE264BDFFCE7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				97AF48895108FDBF7F4FAEB5 /* LifaCore in Frameworks */,
+				3BA28E870F3ADA675BF4D8EF /* QiguaCore in Frameworks */,
+				EC719121C9214C9EB8CB6641 /* ZiweiCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		192AAD7609F4853544CDA04E /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				339E207F9F54235F8D2F0D86 /* CoinBoard.swift */,
+				96DB997B8D93DC3D626E3D88 /* PalaceRing.swift */,
+				E56AB82AE78F3E4B4A0ECC3F /* YaoLine.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		5A6C0307222915E0C1902DBE /* AI */ = {
+			isa = PBXGroup;
+			children = (
+				474F6530069EFCAC0B6E60F2 /* AIModel.swift */,
+				97F9E91FA6BEA480DF86842B /* AIReadingStore.swift */,
+				349F77E7BD14C556B0DFF928 /* FactPack.swift */,
+				8BF16E1209158D8BC6C10C18 /* Interpreter.swift */,
+			);
+			path = AI;
+			sourceTree = "<group>";
+		};
+		7630594FCC96B25AE1F73661 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				DA4BCF63F20C24772D211EDE /* CastView.swift */,
+				852FBC0A0D36A22E875EAABF /* ChartView.swift */,
+				1AB337ACF09D11407EC0D3BA /* ReadingView.swift */,
+				7D6486A58B02B15BE5910EA9 /* RecordsView.swift */,
+				48BC7D3F8DD23D560C8C30E1 /* RootView.swift */,
+				6CF1FC8BBD9F793420BCF381 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		96BAF35837F935216790D498 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				284BFCE4DC48DF35615D0E5C /* Qigua.app */,
+				633A20FDDBEC55E34E03C83A /* QiguaTests.xctest */,
+				7F8A38B94FE0E66222C3800D /* QiguaUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9F42FF7CAB075AFF918421D6 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				5A6C0307222915E0C1902DBE /* AI */,
+				192AAD7609F4853544CDA04E /* Components */,
+				7630594FCC96B25AE1F73661 /* Views */,
+				6C29C043DB67CEE971A26F9E /* AppState.swift */,
+				33B1D98005C88D6EC6E7E250 /* BirthProfile.swift */,
+				FBC0D00149B0EFCAEE540178 /* Narrative.swift */,
+				1CE671F749AF2BF1516D1A6E /* QiguaApp.swift */,
+				CF50DF8D9ED0EE8D457B901F /* Theme.swift */,
+				B3893FF002523261AA42F013 /* TimingAnchor.swift */,
+				2752E7A1EE958AD8346301AF /* ZiweiInsight.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		BAB0DD44AE6E93715A64970F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F0FF8F1FCED2E1A0EB306665 /* AppIcon.icon */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		D64FDCE441BD731965B1B80B = {
+			isa = PBXGroup;
+			children = (
+				E405282C593A1BEF55BB5CCB /* Packages */,
+				BAB0DD44AE6E93715A64970F /* Resources */,
+				9F42FF7CAB075AFF918421D6 /* Sources */,
+				E56C3363418D85C27A31B24C /* Tests */,
+				EF25DDA559FF33EE85F52856 /* UITests */,
+				96BAF35837F935216790D498 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E405282C593A1BEF55BB5CCB /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				12ED5AD716659271EFACF9AC /* LifaCore */,
+				8981F73488148D4627DF6104 /* QiguaCore */,
+				DE457C3F0D1780757ED3EF9F /* ZiweiCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		E56C3363418D85C27A31B24C /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				657B3F15BC2BDD4FBBB55E08 /* QiguaTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		EF25DDA559FF33EE85F52856 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				127453B31DCC078183A9E6B9 /* AIKeySettingsTests.swift */,
+				6FCD5DE6F9CF1666691C526E /* ChartTabTests.swift */,
+				3555B89C3E746099FA1C68F5 /* CoinsCastTests.swift */,
+				E503851E293B8B3023E326A5 /* SettingsNavigationTests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1438F4248499C3B50504507F /* QiguaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 57C871EBF12ED3BE2DC79085 /* Build configuration list for PBXNativeTarget "QiguaTests" */;
+			buildPhases = (
+				DEA8B12681DAA0365C92D8F6 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EC0ED5F0B2EC593BC04E6455 /* PBXTargetDependency */,
+			);
+			name = QiguaTests;
+			packageProductDependencies = (
+			);
+			productName = QiguaTests;
+			productReference = 633A20FDDBEC55E34E03C83A /* QiguaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		865D1B4B6E56FE9A5942D10B /* QiguaUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A22E7F889CF15E6F78280D47 /* Build configuration list for PBXNativeTarget "QiguaUITests" */;
+			buildPhases = (
+				79D835D4021B46469980E26E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AB2272324E2F69E3D3903DCA /* PBXTargetDependency */,
+			);
+			name = QiguaUITests;
+			packageProductDependencies = (
+			);
+			productName = QiguaUITests;
+			productReference = 7F8A38B94FE0E66222C3800D /* QiguaUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		DCFDF694DDE86FF549909865 /* Qigua */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4E7B38E99F2CD95315ED9007 /* Build configuration list for PBXNativeTarget "Qigua" */;
+			buildPhases = (
+				76EBAF81A517DC128D865976 /* Sources */,
+				44B15D61FCE74B4259B6CA66 /* Resources */,
+				A359116776FDDE264BDFFCE7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Qigua;
+			packageProductDependencies = (
+				DC09F486820EFD58E0A19198 /* LifaCore */,
+				4D355B1E39C12B9703957DB5 /* QiguaCore */,
+				6A8F1B3773BC674E38E1EC7F /* ZiweiCore */,
+			);
+			productName = Qigua;
+			productReference = 284BFCE4DC48DF35615D0E5C /* Qigua.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C2B4BCC84FAEB79EDC98F8C0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1438F4248499C3B50504507F = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					865D1B4B6E56FE9A5942D10B = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = DCFDF694DDE86FF549909865;
+					};
+					DCFDF694DDE86FF549909865 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 5956535C4981EBD35758CCFD /* Build configuration list for PBXProject "Qigua" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D64FDCE441BD731965B1B80B;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4E0F93C72155358331537949 /* XCLocalSwiftPackageReference "../Packages/LifaCore" */,
+				8FD45C208FF08CF1582208E0 /* XCLocalSwiftPackageReference "../Packages/QiguaCore" */,
+				92DC6B33EA0D3FBE29A9B7E0 /* XCLocalSwiftPackageReference "../Packages/ZiweiCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 96BAF35837F935216790D498 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DCFDF694DDE86FF549909865 /* Qigua */,
+				865D1B4B6E56FE9A5942D10B /* QiguaUITests */,
+				1438F4248499C3B50504507F /* QiguaTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		44B15D61FCE74B4259B6CA66 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E2E566B7A7C80B813215947B /* AppIcon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		76EBAF81A517DC128D865976 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4BCCF95FA97E0152EB63ED61 /* AIModel.swift in Sources */,
+				7DA418965E67377B55A60B09 /* AIReadingStore.swift in Sources */,
+				2C1469816173FA01CF60EE6C /* AppState.swift in Sources */,
+				67603B7F27182A647D082EB0 /* BirthProfile.swift in Sources */,
+				FACAA9A8A81C54F4F074CCCE /* CastView.swift in Sources */,
+				49C180A3A0AAEB4DA917C31D /* ChartView.swift in Sources */,
+				EC2156D607C7476DD66EBE59 /* CoinBoard.swift in Sources */,
+				91DD1DDB7D6BBE2118F7870D /* FactPack.swift in Sources */,
+				9F7F54CF3584BA4F2AF329E4 /* Interpreter.swift in Sources */,
+				9F7AAAC9FB50B68AE2A65659 /* Narrative.swift in Sources */,
+				1ED1007802027920B90EB757 /* PalaceRing.swift in Sources */,
+				A6180EC76AD6E80B1A732D3F /* QiguaApp.swift in Sources */,
+				5D5EBB605D091F3720DA060F /* ReadingView.swift in Sources */,
+				32FCB883F7E2004D6ADC0A8A /* RecordsView.swift in Sources */,
+				88B947058F6C72FF03C080B4 /* RootView.swift in Sources */,
+				B795DE1685A23D8E1950EFA1 /* SettingsView.swift in Sources */,
+				7CC62C2B75002571249C8804 /* Theme.swift in Sources */,
+				35BA81970FABCA81FF5AA109 /* TimingAnchor.swift in Sources */,
+				22290A36FFA9FA65D1C49CDC /* YaoLine.swift in Sources */,
+				B1A00FFBC590D6215B6FCF43 /* ZiweiInsight.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		79D835D4021B46469980E26E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B4386F572906BB648162145C /* AIKeySettingsTests.swift in Sources */,
+				5EED22033DF6ECE7E50E3040 /* ChartTabTests.swift in Sources */,
+				731D31ED0CF15F04AEC5E1C8 /* CoinsCastTests.swift in Sources */,
+				5949096260AEF7C0191C926C /* SettingsNavigationTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DEA8B12681DAA0365C92D8F6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				524FF42C5DF8B922A2FA49FE /* QiguaTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AB2272324E2F69E3D3903DCA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DCFDF694DDE86FF549909865 /* Qigua */;
+			targetProxy = 5C803E4D5FF232890226C903 /* PBXContainerItemProxy */;
+		};
+		EC0ED5F0B2EC593BC04E6455 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DCFDF694DDE86FF549909865 /* Qigua */;
+			targetProxy = 09EB68A207B7AA06D4FF87D0 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		30EE66E352B832C2CEE0BD7E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Resources/Info.plist;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ashy.qigua;
+				PRODUCT_NAME = "起卦";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		37F587F1D5C22DB055E74822 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ashy.qigua.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Qigua;
+			};
+			name = Release;
+		};
+		699D42CE315DFD32E75AF6AF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8FC651A1292748B67F3DB2DF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A074EB6377981F14583DAE2E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ashy.qigua.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/起卦.app/起卦";
+			};
+			name = Release;
+		};
+		D4E6643F4BC8CBF843891F80 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ashy.qigua.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/起卦.app/起卦";
+			};
+			name = Debug;
+		};
+		E91728B0FC40F5261125428B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ashy.qigua.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Qigua;
+			};
+			name = Debug;
+		};
+		F4E1A8E3324F7754A94F5CAF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Resources/Info.plist;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ashy.qigua;
+				PRODUCT_NAME = "起卦";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4E7B38E99F2CD95315ED9007 /* Build configuration list for PBXNativeTarget "Qigua" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F4E1A8E3324F7754A94F5CAF /* Debug */,
+				30EE66E352B832C2CEE0BD7E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		57C871EBF12ED3BE2DC79085 /* Build configuration list for PBXNativeTarget "QiguaTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D4E6643F4BC8CBF843891F80 /* Debug */,
+				A074EB6377981F14583DAE2E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5956535C4981EBD35758CCFD /* Build configuration list for PBXProject "Qigua" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				699D42CE315DFD32E75AF6AF /* Debug */,
+				8FC651A1292748B67F3DB2DF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A22E7F889CF15E6F78280D47 /* Build configuration list for PBXNativeTarget "QiguaUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E91728B0FC40F5261125428B /* Debug */,
+				37F587F1D5C22DB055E74822 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		4E0F93C72155358331537949 /* XCLocalSwiftPackageReference "../Packages/LifaCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/LifaCore;
+		};
+		8FD45C208FF08CF1582208E0 /* XCLocalSwiftPackageReference "../Packages/QiguaCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/QiguaCore;
+		};
+		92DC6B33EA0D3FBE29A9B7E0 /* XCLocalSwiftPackageReference "../Packages/ZiweiCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/ZiweiCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4D355B1E39C12B9703957DB5 /* QiguaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QiguaCore;
+		};
+		6A8F1B3773BC674E38E1EC7F /* ZiweiCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZiweiCore;
+		};
+		DC09F486820EFD58E0A19198 /* LifaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LifaCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C2B4BCC84FAEB79EDC98F8C0 /* Project object */;
+}
